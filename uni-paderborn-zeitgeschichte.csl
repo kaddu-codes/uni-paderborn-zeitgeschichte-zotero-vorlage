@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="note" version="1.0" default-locale="de-DE" demote-non-dropping-particle="display-and-sort" page-range-format="expanded" name-delimiter=" / " et-al-min="4" et-al-use-first="1" delimiter-precedes-et-al="never">
+  <info>
+    <title>Universität Paderborn – Zeitgeschichte (Fußnoten, Deutsch)</title>
+    <title-short>UPB Zeitgeschichte</title-short>
+    <id>http://www.zotero.org/styles/universitat-paderborn-zeitgeschichte-local</id>
+    <link href="http://www.zotero.org/styles/universitat-paderborn-zeitgeschichte-local" rel="self"/>
+    <summary>Fußnotenstil nach den Zitierstandards des Arbeitsbereichs Zeitgeschichte, Universität Paderborn: Volltitel bei Erstnennung, danach "Nachname: Kurztitel, Seite", "Ebd." bei direkter Wiederholung.</summary>
+    <category citation-format="note"/>
+    <category field="history"/>
+    <updated>2026-12-06T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <locale xml:lang="de">
+    <terms>
+      <term name="editor" form="short">
+        <single>Hrsg.</single>
+        <multiple>Hrsg.</multiple>
+      </term>
+      <term name="ibid">ebd.</term>
+      <term name="accessed">Zugriff am</term>
+      <term name="et-al">u. a.</term>
+      <term name="page" form="short">
+        <single>S.</single>
+        <multiple>S.</multiple>
+      </term>
+    </terms>
+  </locale>
+
+  <!-- ========== Namen ========== -->
+  <!-- Fußnote (Erstnennung): Vorname Nachname; Literaturverzeichnis: Nachname, Vorname.
+       Positionstests sind im Literaturverzeichnis immer "false". -->
+  <macro name="author">
+    <choose>
+      <if position="first">
+        <names variable="author">
+          <name/>
+          <substitute>
+            <names variable="editor">
+              <name/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+            <names variable="director" suffix=" (Regie)">
+              <name/>
+            </names>
+            <names variable="composer">
+              <name/>
+            </names>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <names variable="author">
+          <name name-as-sort-order="all" sort-separator=", "/>
+          <substitute>
+            <names variable="editor">
+              <name name-as-sort-order="all" sort-separator=", "/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+            <names variable="director" suffix=" (Regie)">
+              <name name-as-sort-order="all" sort-separator=", "/>
+            </names>
+            <names variable="composer">
+              <name name-as-sort-order="all" sort-separator=", "/>
+            </names>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <!-- Sortierung: Verfasser, sonst Gericht/Behörde, sonst Titel -->
+  <macro name="sort-key">
+    <names variable="author">
+      <name name-as-sort-order="all"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="director"/>
+        <names variable="composer"/>
+        <text variable="authority"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short"/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="director"/>
+        <names variable="composer"/>
+      </substitute>
+    </names>
+  </macro>
+  <!-- Empfänger (Brief, E-Mail) und Interviewer immer Vorname Nachname -->
+  <macro name="recipient">
+    <names variable="recipient" prefix="an ">
+      <name/>
+    </names>
+  </macro>
+  <macro name="interviewer">
+    <names variable="interviewer" prefix="Interview geführt von ">
+      <name/>
+    </names>
+  </macro>
+  <macro name="container-editors">
+    <choose>
+      <if position="first">
+        <names variable="container-author">
+          <name/>
+          <substitute>
+            <names variable="editor">
+              <name/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+          </substitute>
+        </names>
+      </if>
+      <else>
+        <names variable="container-author">
+          <name name-as-sort-order="all" sort-separator=", "/>
+          <substitute>
+            <names variable="editor">
+              <name name-as-sort-order="all" sort-separator=", "/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+          </substitute>
+        </names>
+      </else>
+    </choose>
+  </macro>
+  <!-- Bei Monographien mit Verfasser UND Herausgeber (z. B. Quelleneditionen) -->
+  <macro name="book-editors">
+    <choose>
+      <if variable="author">
+        <names variable="editor" prefix="hrsg. v. ">
+          <name/>
+        </names>
+      </if>
+    </choose>
+    <names variable="translator" prefix="übers. v. ">
+      <name/>
+    </names>
+  </macro>
+
+  <!-- ========== Bausteine ========== -->
+  <macro name="year">
+    <date variable="issued">
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <macro name="date-full">
+    <date variable="issued">
+      <date-part name="day" form="numeric-leading-zeros" suffix="."/>
+      <date-part name="month" form="numeric-leading-zeros" suffix="."/>
+      <date-part name="year"/>
+    </date>
+  </macro>
+  <!-- Ort Jahr + hochgestellte Auflage, z. B. "Frankfurt a. M. 1987³" -->
+  <macro name="imprint">
+    <group delimiter=" ">
+      <text variable="publisher-place"/>
+      <group>
+        <text macro="year"/>
+        <choose>
+          <if is-numeric="edition">
+            <number variable="edition" vertical-align="sup"/>
+          </if>
+        </choose>
+      </group>
+    </group>
+  </macro>
+  <!-- Nicht-numerische Auflagenangabe ("3., erw. Aufl.") wird ausgeschrieben -->
+  <macro name="edition-text">
+    <choose>
+      <if is-numeric="edition" match="none">
+        <text variable="edition"/>
+      </if>
+    </choose>
+  </macro>
+  <!-- (= Reihentitel Band) -->
+  <macro name="series">
+    <group prefix=" (= " suffix=")" delimiter=" ">
+      <text variable="collection-title"/>
+      <text variable="collection-number"/>
+    </group>
+  </macro>
+  <macro name="pages">
+    <group delimiter=" ">
+      <label variable="page" form="short"/>
+      <text variable="page"/>
+    </group>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="URL">
+        <group prefix=" (" suffix=")" delimiter=", ">
+          <text variable="URL"/>
+          <group delimiter=" ">
+            <text term="accessed"/>
+            <date variable="accessed">
+              <date-part name="day" form="numeric-leading-zeros" suffix="."/>
+              <date-part name="month" form="numeric-leading-zeros" suffix="."/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </group>
+      </if>
+    </choose>
+  </macro>
+  <macro name="volume">
+    <group delimiter=" ">
+      <text value="Bd."/>
+      <text variable="volume"/>
+    </group>
+  </macro>
+  <macro name="archive">
+    <group delimiter=", ">
+      <text variable="archive"/>
+      <text variable="archive_location"/>
+    </group>
+  </macro>
+  <macro name="locator">
+    <group delimiter=" ">
+      <label variable="locator" form="short"/>
+      <text variable="locator"/>
+    </group>
+  </macro>
+
+  <!-- ========== Vollständiger Titel (ohne Verfasser) ========== -->
+  <macro name="body">
+    <choose>
+      <!-- 4. Aufsatz aus Sammelband / Lexikonartikel / Tagungsband -->
+      <if type="chapter entry entry-encyclopedia entry-dictionary paper-conference" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <group delimiter=": ">
+            <group delimiter=" ">
+              <text value="in:"/>
+              <text macro="container-editors"/>
+            </group>
+            <group>
+              <group delimiter=", ">
+                <text variable="container-title"/>
+                <text macro="volume"/>
+                <text macro="edition-text"/>
+                <text macro="imprint"/>
+              </group>
+              <text macro="series"/>
+            </group>
+          </group>
+          <text macro="pages"/>
+        </group>
+        <text macro="access"/>
+      </if>
+      <!-- 5. Aufsatz aus einer Zeitschrift: "in: Zeitschrift 76 (1985), S. 6-63" -->
+      <else-if type="article-journal review review-book" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <group delimiter=" ">
+            <text value="in:"/>
+            <text variable="container-title"/>
+            <text variable="volume"/>
+            <text macro="year" prefix="(" suffix=")"/>
+          </group>
+          <text macro="pages"/>
+        </group>
+        <choose>
+          <if variable="page" match="none">
+            <text macro="access"/>
+          </if>
+        </choose>
+      </else-if>
+      <!-- Zeitungs-/Magazinartikel -->
+      <else-if type="article-newspaper article-magazine" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <group delimiter=" ">
+            <text value="in:"/>
+            <text variable="container-title"/>
+          </group>
+          <text macro="date-full"/>
+          <text macro="pages"/>
+        </group>
+        <choose>
+          <if variable="page" match="none">
+            <text macro="access"/>
+          </if>
+        </choose>
+      </else-if>
+      <!-- 6. Internetseite -->
+      <else-if type="webpage post-weblog post" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="container-title"/>
+          <text macro="date-full"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Hochschulschrift: "Titel, Diss. Universität Ort Jahr" -->
+      <else-if type="thesis">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <group delimiter=" ">
+            <text variable="genre"/>
+            <text variable="publisher"/>
+            <text variable="publisher-place"/>
+            <text macro="year"/>
+          </group>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Ungedruckte Quellen / Archivalien: "Titel, Art, Ort, Datum, Archiv, Signatur" -->
+      <else-if type="manuscript document" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="genre"/>
+          <text variable="publisher-place"/>
+          <text macro="date-full"/>
+          <text macro="archive"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Brief / E-Mail: "Verfasser: Brief an Empfänger, Ort, Datum, Archiv, Signatur" -->
+      <else-if type="letter personal_communication" match="any">
+        <group delimiter=", ">
+          <choose>
+            <if variable="title">
+              <group delimiter=", ">
+                <text variable="title"/>
+                <text macro="recipient"/>
+              </group>
+            </if>
+            <else-if variable="genre">
+              <group delimiter=" ">
+                <text variable="genre"/>
+                <text macro="recipient"/>
+              </group>
+            </else-if>
+            <else-if type="personal_communication">
+              <group delimiter=" ">
+                <text value="E-Mail"/>
+                <text macro="recipient"/>
+              </group>
+            </else-if>
+            <else>
+              <group delimiter=" ">
+                <text value="Brief"/>
+                <text macro="recipient"/>
+              </group>
+            </else>
+          </choose>
+          <text variable="publisher-place"/>
+          <text macro="date-full"/>
+          <text macro="archive"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Interview: "Befragte/r: Titel, Interview geführt von X, Ort, Datum, Medium, Archiv" -->
+      <else-if type="interview">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text macro="interviewer"/>
+          <text variable="publisher-place"/>
+          <text macro="date-full"/>
+          <text variable="medium"/>
+          <text macro="archive"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Film, Rundfunk, Tonaufnahme, Podcast: "Titel, in: Sendereihe, Sender, Datum, Medium" -->
+      <else-if type="motion_picture broadcast song" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <group delimiter=" ">
+            <text value="in:"/>
+            <text variable="container-title"/>
+          </group>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <text macro="date-full"/>
+          <text variable="medium"/>
+          <text macro="archive"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Vortrag / Rede: "Redner: Titel, Vortrag, Veranstaltung, Ort, Datum" -->
+      <else-if type="speech">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="genre"/>
+          <text variable="event-title"/>
+          <text variable="event-place"/>
+          <text macro="date-full"/>
+          <text macro="archive"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Bild, Plakat, Karte: "Urheber: Titel, Art, Material, Ort Jahr, Archiv" -->
+      <else-if type="graphic map" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="genre"/>
+          <text variable="medium"/>
+          <text variable="publisher"/>
+          <text macro="imprint"/>
+          <text macro="archive"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Gesetz, Verordnung, Gesetzentwurf, Anhörung:
+           "Gesetz über … vom 12.03.1953, in: Bundesgesetzblatt I (1953), S. 12" -->
+      <else-if type="legislation bill hearing regulation treaty" match="any">
+        <group delimiter=", ">
+          <group delimiter=" ">
+            <text variable="title"/>
+            <text macro="date-full" prefix="vom "/>
+          </group>
+          <text variable="number"/>
+          <group delimiter=" ">
+            <text value="in:"/>
+            <text variable="container-title"/>
+            <text variable="volume"/>
+            <text macro="year" prefix="(" suffix=")"/>
+          </group>
+          <text macro="pages"/>
+          <text variable="section"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Gerichtsentscheidung: "BVerfG, Urteil vom 15.12.1983, 1 BvR 209/83, in: BVerfGE 65, S. 1" -->
+      <else-if type="legal_case">
+        <group delimiter=", ">
+          <text variable="authority"/>
+          <group delimiter=" ">
+            <text variable="title"/>
+            <text macro="date-full" prefix="vom "/>
+          </group>
+          <text variable="number"/>
+          <group delimiter=" ">
+            <text value="in:"/>
+            <text variable="container-title"/>
+            <text variable="volume"/>
+          </group>
+          <text macro="pages"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Bericht / Arbeitspapier: "Titel, Arbeitspapier 12, Institution, Ort Jahr (= Reihe)" -->
+      <else-if type="report">
+        <group>
+          <group delimiter=", ">
+            <text variable="title"/>
+            <text macro="book-editors"/>
+            <group delimiter=" ">
+              <text variable="genre"/>
+              <text variable="number"/>
+            </group>
+            <text variable="publisher"/>
+            <text macro="imprint"/>
+          </group>
+          <text macro="series"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- Datensatz, Software, Norm, Patent, Preprint -->
+      <else-if type="dataset software standard patent article" match="any">
+        <group delimiter=", ">
+          <text variable="title"/>
+          <text variable="genre"/>
+          <text variable="number"/>
+          <group delimiter=" ">
+            <text value="Version"/>
+            <text variable="version"/>
+          </group>
+          <text variable="authority"/>
+          <text variable="publisher"/>
+          <text variable="publisher-place"/>
+          <text macro="date-full"/>
+        </group>
+        <text macro="access"/>
+      </else-if>
+      <!-- 1.–3. Monographie, Sammelwerk und alle übrigen Typen -->
+      <else>
+        <group>
+          <group delimiter=", ">
+            <text variable="title"/>
+            <text macro="book-editors"/>
+            <text macro="volume"/>
+            <text macro="edition-text"/>
+            <text macro="imprint"/>
+            <text macro="archive"/>
+          </group>
+          <text macro="series"/>
+        </group>
+        <text macro="access"/>
+      </else>
+    </choose>
+  </macro>
+  <macro name="full-reference">
+    <group delimiter=": ">
+      <text macro="author"/>
+      <text macro="body"/>
+    </group>
+  </macro>
+
+  <!-- ========== Fußnoten ========== -->
+  <citation disambiguate-add-names="true">
+    <layout suffix="." delimiter="; ">
+      <choose>
+        <if position="ibid-with-locator">
+          <group delimiter=", ">
+            <text term="ibid"/>
+            <text macro="locator"/>
+          </group>
+        </if>
+        <else-if position="ibid">
+          <text term="ibid"/>
+        </else-if>
+        <else-if position="subsequent">
+          <!-- Nachname: Kurztitel, Seite -->
+          <group delimiter=", ">
+            <group delimiter=": ">
+              <text macro="author-short"/>
+              <text variable="title" form="short"/>
+            </group>
+            <text macro="locator"/>
+          </group>
+        </else-if>
+        <else>
+          <group delimiter=", ">
+            <text macro="full-reference"/>
+            <choose>
+              <if type="chapter entry entry-encyclopedia entry-dictionary paper-conference article-journal article-newspaper article-magazine review review-book legislation bill legal_case" match="any">
+                <group delimiter=" ">
+                  <text value="hier"/>
+                  <text macro="locator"/>
+                </group>
+              </if>
+              <else>
+                <text macro="locator"/>
+              </else>
+            </choose>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </citation>
+
+  <!-- ========== Literaturverzeichnis ========== -->
+  <bibliography hanging-indent="true" entry-spacing="1">
+    <sort>
+      <key macro="sort-key"/>
+      <key variable="title"/>
+      <key variable="issued"/>
+    </sort>
+    <layout suffix=".">
+      <text macro="full-reference"/>
+    </layout>
+  </bibliography>
+</style>
